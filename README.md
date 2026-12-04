@@ -1,4 +1,3 @@
-# IA3
 
 # Моделирование коллективного поведения агентов
 
@@ -34,10 +33,11 @@ BoidsSimulation/
 ├── README.md
 │
 └── screenshots/
-    ├── 01_initial_simulation.jpg
-    ├── 03_experiment_1.jpg
-    ├── 04_experiment_2.jpg
-    └── 05_experiment_3.jpg
+    ├── 01_initial_simulation.png
+    ├── 02_boids_simulation.png
+    ├── 03_experiment_1.png
+    ├── 04_experiment_2.png
+    └── 05_experiment_3.png
 ```
 
 ## 5. Реализация алгоритма
