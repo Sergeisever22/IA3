@@ -18,13 +18,10 @@ pygame.display.set_caption("Boids Simulation - Bird Flock")
 clock = pygame.time.Clock()
 font = pygame.font.SysFont("Arial", 20)
 
-# Создание птиц
 birds = [bird.Bird() for _ in range(NUM_BIRDS)]
 
-# Счётчик шагов симуляции
 simulation_steps = 0
 
-# Управление симуляцией
 paused = False
 running = True
 
@@ -41,7 +38,6 @@ while running:
             if event.key == pygame.K_SPACE:
                 paused = not paused
 
-            # Изменение радиуса поиска соседей
             elif event.key == pygame.K_UP:
                 bird.PERCEPTION_RADIUS += 10
 
@@ -50,8 +46,6 @@ while running:
                     10,
                     bird.PERCEPTION_RADIUS - 10
                 )
-
-            # Изменение веса Cohesion
             elif event.key == pygame.K_1:
                 bird.COHESION_WEIGHT += 0.01
 
@@ -61,7 +55,6 @@ while running:
                     bird.COHESION_WEIGHT - 0.01
                 )
 
-            # Изменение веса Alignment
             elif event.key == pygame.K_2:
                 bird.ALIGNMENT_WEIGHT += 0.01
 
@@ -81,20 +74,16 @@ while running:
                     bird.SEPARATION_WEIGHT - 0.01
                 )
 
-    # Обновление симуляции
     if not paused:
         for current_bird in birds:
             current_bird.update(birds)
 
         simulation_steps += 1
-
-    # Отрисовка
     screen.fill(BACKGROUND)
 
     for current_bird in birds:
         current_bird.draw(screen)
 
-    # Информация о симуляции
     information = [
         f"Birds: {NUM_BIRDS}",
         f"Simulation steps: {simulation_steps}",
